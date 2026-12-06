@@ -31,7 +31,7 @@ export function Hero() {
     </div>
     <div className="hero-media">
       <div className="hero-photo">
-        <Image src="/editorial/side-plank.webp" alt="An athlete holds a side plank in a sunlit studio" width={1536} height={1024} unoptimized preload />
+        <Image src="/editorial/side-plank.webp" alt="An athlete holds a side plank on a thin ivory yoga mat in a sunlit studio" width={1536} height={1024} unoptimized preload />
       </div>
       <div className="hero-seal">
         <Image src="/brand/vieli-logo.svg" alt="ViEli. Move. Balance. Become." width={124} height={126} />
@@ -52,7 +52,7 @@ export function CollectionPreview() {
     <div className="collection-grid">
       <article className="collection-card">
         <div className="collection-photo">
-          <Image src="/editorial/studio-essentials.webp" alt="A rolled exercise mat, hand weights, and a towel on a warm stone floor" width={960} height={1200} unoptimized />
+          <Image src="/editorial/studio-essentials.webp" alt="Two ivory capsule-shaped dumbbells beside a thin ivory yoga mat with one semicircular end and one flat end" width={1080} height={810} unoptimized />
         </div>
         <div className="collection-caption">
           <div><h3>Studio essentials</h3><p>For strength, mobility, and time on the mat.</p></div>
@@ -61,7 +61,7 @@ export function CollectionPreview() {
       </article>
       <article className="collection-card">
         <div className="collection-photo collection-photo-stretch">
-          <Image src="/editorial/seated-stretch.webp" alt="An athlete takes a quiet moment for a seated stretch" width={960} height={1200} unoptimized />
+          <Image src="/editorial/seated-stretch.webp" alt="An athlete sits in a stretch on a thin ivory yoga mat" width={1080} height={810} unoptimized />
         </div>
         <div className="collection-caption">
           <div><h3>Everyday rituals</h3><p>For the moments you take to slow down and reset.</p></div>

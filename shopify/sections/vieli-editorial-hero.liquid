@@ -31,29 +31,29 @@
         <picture>
           {%- if mobile_image != blank -%}
             <source
-              media="(max-width: 860px)"
+              media="(max-width: 976px)"
               srcset="{{ mobile_image | image_url: width: 480 }} 480w, {{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1100 }} 1100w"
               sizes="100vw"
             >
           {%- endif -%}
-          {{ desktop_image | image_url: width: 2000 | image_tag: widths: '480, 750, 1100, 1500, 2000', sizes: '(max-width: 860px) 100vw, 58vw', loading: 'eager' }}
+          {{ desktop_image | image_url: width: 2000 | image_tag: widths: '480, 750, 1100, 1500, 2000', sizes: '(max-width: 976px) 100vw, 58vw', loading: 'eager' }}
         </picture>
       {%- elsif mobile_image != blank -%}
-        {{ mobile_image | image_url: width: 1500 | image_tag: widths: '480, 750, 1100, 1500', sizes: '(max-width: 860px) 100vw, 58vw', loading: 'eager' }}
+        {{ mobile_image | image_url: width: 1500 | image_tag: widths: '480, 750, 1100, 1500', sizes: '(max-width: 976px) 100vw, 58vw', loading: 'eager' }}
       {%- else -%}
         {{ 'lifestyle-1' | placeholder_svg_tag }}
       {%- endif -%}
     </div>
     {%- if logo != blank -%}
       <div class="vieli-editorial-hero__seal">
-        {{ logo | image_url: width: 300 | image_tag: widths: '96, 150, 225, 300', sizes: '(max-width: 860px) 90px, 130px', loading: 'lazy' }}
+        {{ logo | image_url: width: 300 | image_tag: widths: '96, 150, 225, 300', sizes: '(max-width: 976px) 90px, 130px', loading: 'lazy' }}
       </div>
     {%- endif -%}
   </div>
 </section>
 
 {% stylesheet %}
-  .vieli-editorial-hero { display: grid; grid-template-columns: 42% 58%; min-height: clamp(30rem, 45vw, 48rem); background: var(--vieli-background); color: var(--vieli-ink); }
+  .vieli-editorial-hero { display: grid; grid-template-columns: 42% 58%; min-height: clamp(29rem, 45vw, 48rem); max-width: 120rem; margin-inline: auto; background: var(--vieli-background); color: var(--vieli-ink); }
   .vieli-editorial-hero__copy { align-self: center; padding: clamp(2.4rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5rem); }
   .vieli-editorial-hero__eyebrow { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.25rem; font-size: .75rem; font-weight: 700; line-height: 1.4; letter-spacing: .15em; text-transform: uppercase; }
   .vieli-editorial-hero__eyebrow::before { content: ""; width: 1.5rem; height: 1px; background: currentColor; }
@@ -65,18 +65,19 @@
   .vieli-editorial-hero__link:focus-visible { outline: 2px solid var(--vieli-accent); outline-offset: 3px; }
   .vieli-editorial-hero__media { position: relative; min-height: 100%; min-width: 0; }
   .vieli-editorial-hero__photo { position: absolute; inset: 0; overflow: hidden; }
-  .vieli-editorial-hero__photo img, .vieli-editorial-hero__photo svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 84% center; }
-  .vieli-editorial-hero__seal { position: absolute; bottom: clamp(1rem, 2.5vw, 2.5rem); left: 0; display: grid; place-items: center; width: clamp(5rem, 9.25vw, 8.75rem); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: var(--vieli-background); }
+  .vieli-editorial-hero__photo img, .vieli-editorial-hero__photo svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 96% center; }
+  .vieli-editorial-hero__seal { position: absolute; bottom: 19.5%; left: 0; display: grid; place-items: center; width: clamp(5rem, 9.25vw, 8.75rem); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: var(--vieli-background); }
   .vieli-editorial-hero__seal img { width: 83%; height: auto; }
   @media (prefers-reduced-motion: no-preference) {
     .vieli-editorial-hero__photo img { animation: vieli-shopify-settle 1.7s ease-out both; }
     @keyframes vieli-shopify-settle { from { transform: scale(1.045); } to { transform: scale(1); } }
   }
-  @media (max-width: 860px) {
+  @media (min-width: 977px) and (max-width: 1152px) { .vieli-editorial-hero__copy { padding-block: 3.1rem; } }
+  @media (max-width: 976px) {
     .vieli-editorial-hero { grid-template-columns: 100%; min-height: 0; }
     .vieli-editorial-hero h2 { font-size: clamp(2.75rem, 9.6vw, 5.1rem); }
     .vieli-editorial-hero__media { aspect-ratio: 1.44; }
-    .vieli-editorial-hero__seal { left: 1.25rem; bottom: .85rem; width: clamp(4.25rem, 13.5vw, 6.25rem); transform: none; }
+    .vieli-editorial-hero__seal { left: 1.25rem; width: clamp(4.25rem, 13.5vw, 6.25rem); transform: none; }
   }
 {% endstylesheet %}
 
