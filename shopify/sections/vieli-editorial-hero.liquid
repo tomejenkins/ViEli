@@ -5,7 +5,7 @@
 <section
   class="vieli-editorial-hero"
   aria-labelledby="ViEliHero-{{ section.id }}"
-  style="--vieli-background: {{ section.settings.background }}; --vieli-ink: {{ section.settings.text_color }}; --vieli-accent: {{ section.settings.accent }}; --vieli-button-text: {{ section.settings.button_text }};"
+  style="--vieli-background: {{ section.settings.background }}; --vieli-ink: {{ section.settings.text_color }}; --vieli-accent: {{ section.settings.accent }}; --vieli-button-text: {{ section.settings.button_text }}; --vieli-button-background: {{ section.settings.button_background }};"
 >
   <div class="vieli-editorial-hero__copy">
     {%- if section.settings.eyebrow != blank -%}
@@ -53,30 +53,27 @@
 </section>
 
 {% stylesheet %}
-  .vieli-editorial-hero { display: grid; grid-template-columns: 42% 58%; min-height: clamp(29rem, 45vw, 48rem); max-width: 120rem; margin-inline: auto; background: var(--vieli-background); color: var(--vieli-ink); }
+  .vieli-editorial-hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-height: clamp(25rem, 40vw, 42rem); max-width: 87rem; margin-inline: auto; gap: 1.35rem; padding: 1.25rem; background: var(--vieli-background); color: var(--vieli-ink); }
   .vieli-editorial-hero__copy { align-self: center; padding: clamp(2.4rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5rem); }
   .vieli-editorial-hero__eyebrow { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.25rem; font-size: .75rem; font-weight: 700; line-height: 1.4; letter-spacing: .15em; text-transform: uppercase; }
   .vieli-editorial-hero__eyebrow::before { content: ""; width: 1.5rem; height: 1px; background: currentColor; }
   .vieli-editorial-hero h2 { margin: 0; color: inherit; font-family: var(--font-heading-family, Georgia, serif); font-size: clamp(2.65rem, 5.65vw, 6.5rem); font-weight: 500; line-height: .98; letter-spacing: -.045em; }
   .vieli-editorial-hero h2 em { display: block; margin-top: .1em; font-size: .87em; color: var(--vieli-accent); }
   .vieli-editorial-hero__description { max-width: 28rem; margin-top: 1.3rem; }
-  .vieli-editorial-hero__link { display: inline-flex; min-height: 3.1rem; align-items: center; gap: 1rem; margin-top: .8rem; padding: .45rem 1rem; background: var(--vieli-accent); color: var(--vieli-button-text); font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-decoration: none; text-transform: uppercase; }
+  .vieli-editorial-hero__link { display: inline-flex; min-height: 3.1rem; align-items: center; gap: 1rem; margin-top: .8rem; border-radius: 100vw; padding: .45rem 1rem; background: var(--vieli-button-background); color: var(--vieli-button-text); font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-decoration: none; text-transform: uppercase; }
   .vieli-editorial-hero__link:hover { text-decoration: underline; text-underline-offset: .25em; }
   .vieli-editorial-hero__link:focus-visible { outline: 2px solid var(--vieli-accent); outline-offset: 3px; }
   .vieli-editorial-hero__media { position: relative; min-height: 100%; min-width: 0; }
-  .vieli-editorial-hero__photo { position: absolute; inset: 0; overflow: hidden; }
+  .vieli-editorial-hero__photo { position: absolute; inset: 0; overflow: hidden; border-radius: 1.35rem; }
   .vieli-editorial-hero__photo img, .vieli-editorial-hero__photo svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 96% center; }
   .vieli-editorial-hero__seal { position: absolute; bottom: 19.5%; left: 0; display: grid; place-items: center; width: clamp(5rem, 9.25vw, 8.75rem); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: var(--vieli-background); }
   .vieli-editorial-hero__seal img { width: 83%; height: auto; }
-  @media (prefers-reduced-motion: no-preference) {
-    .vieli-editorial-hero__photo img { animation: vieli-shopify-settle 1.7s ease-out both; }
-    @keyframes vieli-shopify-settle { from { transform: scale(1.045); } to { transform: scale(1); } }
-  }
   @media (min-width: 977px) and (max-width: 1152px) { .vieli-editorial-hero__copy { padding-block: 3.1rem; } }
   @media (max-width: 976px) {
     .vieli-editorial-hero { grid-template-columns: 100%; min-height: 0; }
     .vieli-editorial-hero h2 { font-size: clamp(2.75rem, 9.6vw, 5.1rem); }
-    .vieli-editorial-hero__media { aspect-ratio: 1.44; }
+    .vieli-editorial-hero__copy { padding: 1rem 0 0; }
+    .vieli-editorial-hero__media { aspect-ratio: 1.5; }
     .vieli-editorial-hero__seal { left: 1.25rem; width: clamp(4.25rem, 13.5vw, 6.25rem); transform: none; }
   }
 {% endstylesheet %}
@@ -86,18 +83,19 @@
   "name": "ViEli editorial hero",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Move with intention" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your balance." },
-    { "type": "text", "id": "emphasis", "label": "Italic heading line", "default": "Become your best." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your" },
+    { "type": "text", "id": "emphasis", "label": "Italic heading line", "default": "balance." },
     { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Thoughtfully considered essentials for movement, balance, and everyday wellbeing.</p>" },
     { "type": "text", "id": "link_label", "label": "Button label", "default": "Shop the collection" },
     { "type": "url", "id": "link", "label": "Button link" },
     { "type": "image_picker", "id": "image", "label": "Campaign image" },
     { "type": "image_picker", "id": "mobile_image", "label": "Mobile campaign image (optional)" },
     { "type": "image_picker", "id": "logo", "label": "Logo seal (optional)" },
-    { "type": "color", "id": "background", "label": "Background", "default": "#f7f3ee" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#3c3931" },
-    { "type": "color", "id": "accent", "label": "Accent", "default": "#3d4738" },
-    { "type": "color", "id": "button_text", "label": "Button text", "default": "#fffcf8" }
+    { "type": "color", "id": "background", "label": "Background", "default": "#fffefa" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#30332c" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#445347" },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#e7ede3" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#445347" }
   ],
   "presets": [{ "name": "ViEli editorial hero" }]
 }
