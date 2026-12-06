@@ -25,7 +25,9 @@ The production build writes static files to `out/`. To test that export locally,
 
 Edit [src/config/site.ts](src/config/site.ts) to configure social links and launch flags. General inquiries use `mailto:admin@vieli.us`; verify that this mailbox is provisioned and receives mail. Enable `storeEnabled` after the storefront at `https://shop.vieli.us` is ready. Enable `newsletterEnabled` alongside an approved hosted signup URL in `newsletterUrl`. Changes take effect after rebuilding the site. The site does not collect addresses directly.
 
-The header, footer, hero, and favicon use `public/brand/vieli-logo.svg`, a transparent-background vector trace of the supplied ViEli logo. Retain the original approved high-resolution source for future branding and verify the traced artwork visually. The journal registry lives in `src/config/journal.ts`. Create corresponding article pages before adding approved entries. The journal registry lives in `src/config/journal.ts`. Create corresponding article pages before adding approved entries.
+The header uses the monogram from the supplied ViEli seal. The footer, homepage hero, and favicon use the full [seal](public/brand/vieli-logo.svg), redrawn as a transparent vector. The journal registry lives in [src/config/journal.ts](src/config/journal.ts). Create corresponding article pages before adding approved entries.
+
+The optional [Shopify sections](shopify/README.md) port the homepage hero and movement banner to a Shopify theme.
 
 ## Deploy
 
