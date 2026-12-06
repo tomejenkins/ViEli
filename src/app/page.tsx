@@ -1,5 +1,5 @@
-import { CollectionPreview, Hero, LaunchAnnouncement, Philosophy } from "@/components/home";
-import { MovementRibbon } from "@/components/site-interactions";
+import { CollectionPreview, Hero, LaunchAnnouncement } from "@/components/home";
+import { MotionGallery } from "@/components/motion-gallery";
 import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -25,9 +25,8 @@ export default function Home() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
     <Hero />
-    <MovementRibbon />
     <CollectionPreview />
-    <Philosophy />
+    <MotionGallery />
     <LaunchAnnouncement />
   </>;
 }
