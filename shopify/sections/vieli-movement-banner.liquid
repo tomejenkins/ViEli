@@ -1,0 +1,65 @@
+<div
+  class="vieli-movement-banner"
+  style="--vieli-banner-background: {{ section.settings.background }}; --vieli-banner-text: {{ section.settings.text_color }};"
+>
+  <p class="vieli-movement-banner__sr">{{ section.settings.first | escape }}. {{ section.settings.second | escape }}. {{ section.settings.third | escape }}.</p>
+  <input class="vieli-movement-banner__pause" type="checkbox" id="ViEliPause-{{ section.id }}">
+  <div class="vieli-movement-banner__window" aria-hidden="true">
+    <div class="vieli-movement-banner__track">
+      {%- for copy in (1..2) -%}
+        <div class="vieli-movement-banner__group">
+          {%- for repeat in (1..12) -%}
+            <div class="vieli-movement-banner__phrase">
+              <span>{{ section.settings.first | escape }}<i></i></span>
+              <span>{{ section.settings.second | escape }}<i></i></span>
+              <span>{{ section.settings.third | escape }}<i></i></span>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+  <label class="vieli-movement-banner__toggle" for="ViEliPause-{{ section.id }}">
+    <span class="vieli-movement-banner__sr">Pause movement banner</span>
+    <span class="vieli-movement-banner__icon" aria-hidden="true"></span>
+  </label>
+</div>
+
+{% stylesheet %}
+  .vieli-movement-banner { display: flex; min-height: 3rem; background: var(--vieli-banner-background); color: var(--vieli-banner-text); }
+  .vieli-movement-banner__sr, .vieli-movement-banner__pause { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vieli-movement-banner__window { flex: 1; overflow: hidden; align-content: center; }
+  .vieli-movement-banner__track, .vieli-movement-banner__group, .vieli-movement-banner__phrase, .vieli-movement-banner__phrase > span { display: flex; align-items: center; }
+  .vieli-movement-banner__track { width: max-content; animation: vieli-shopify-banner 92s linear infinite; }
+  .vieli-movement-banner__phrase { flex: 0 0 auto; white-space: nowrap; }
+  .vieli-movement-banner__phrase > span { gap: clamp(.8rem, 2.35vw, 2.25rem); padding-left: clamp(.8rem, 2.35vw, 2.25rem); font-size: .7rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+  .vieli-movement-banner__phrase i { width: .23rem; height: .23rem; border-radius: 50%; background: currentColor; opacity: .75; }
+  .vieli-movement-banner__toggle { display: grid; width: 3rem; flex: 0 0 3rem; place-items: center; border-left: 1px solid currentColor; cursor: pointer; }
+  .vieli-movement-banner__icon { width: .36rem; height: .65rem; border-inline: 1px solid currentColor; }
+  .vieli-movement-banner__pause:focus-visible ~ .vieli-movement-banner__toggle { outline: 2px solid currentColor; outline-offset: -5px; }
+  .vieli-movement-banner__pause:checked ~ .vieli-movement-banner__window .vieli-movement-banner__track { animation-play-state: paused; }
+  .vieli-movement-banner__pause:checked ~ .vieli-movement-banner__toggle .vieli-movement-banner__icon { width: .65rem; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  @keyframes vieli-shopify-banner { to { transform: translateX(-50%); } }
+  @media (max-width: 860px) { .vieli-movement-banner__track { animation-duration: 67s; } }
+  @media (prefers-reduced-motion: reduce) {
+    .vieli-movement-banner__track { width: 100%; animation: none; }
+    .vieli-movement-banner__group { flex: 1; justify-content: center; }
+    .vieli-movement-banner__group + .vieli-movement-banner__group, .vieli-movement-banner__phrase + .vieli-movement-banner__phrase, .vieli-movement-banner__pause, .vieli-movement-banner__toggle { display: none; }
+    .vieli-movement-banner__phrase > span:first-child { padding-left: 0; }
+    .vieli-movement-banner__phrase > span:last-child i { display: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "ViEli movement banner",
+  "settings": [
+    { "type": "text", "id": "first", "label": "First word", "default": "Move" },
+    { "type": "text", "id": "second", "label": "Second word", "default": "Balance" },
+    { "type": "text", "id": "third", "label": "Third word", "default": "Become" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#3d4738" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#fffcf8" }
+  ],
+  "presets": [{ "name": "ViEli movement banner" }]
+}
+{% endschema %}
